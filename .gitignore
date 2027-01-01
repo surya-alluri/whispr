@@ -1,0 +1,13 @@
+# Downloaded speech models (fetch with scripts/download-models.sh)
+models/
+
+# Built core binary (built from src/)
+bin/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Audio must never be committed — Whispr does not save recordings
+*.wav
+*.raw
