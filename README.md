@@ -24,8 +24,8 @@ account, no subscription, no audio ever leaves the device.
   text is typed once into the previously focused window.
 - **Auto language detection** with a manual lock (Auto / Telugu / Hindi /
   English), remembered between runs.
-- **Global hotkey** — Super+Space toggles dictation from anywhere
-  (Ctrl+Alt+Space if Super+Space is already taken).
+- **Global hotkey** — **F9** toggles dictation from anywhere
+  (Ctrl+Alt+Space as backup), via xbindkeys.
 - **Fully offline** — models run locally; dictation works with Wi-Fi off.
 - **Lightweight** — designed to run comfortably on modest hardware
   alongside your normal desktop.
@@ -43,32 +43,40 @@ Marathi, and Urdu models. Exposing them in the pill is planned, along
 with additional Indian-language packs (such as Bengali, Gujarati,
 Punjabi, Odia, and Assamese) that TinyASR already publishes.
 
-## Install (Linux Mint / Cinnamon)
+## Install — one click (Linux Mint / Ubuntu / Debian)
+
+**[⬇ Download Whispr v0.1.0 (.deb)](https://github.com/surya-alluri/whispr/releases/download/v0.1.0/whispr_0.1.0_amd64.deb)**
+— double-click the downloaded file, click Install, done.
+Speech models are included; no terminal, no extra downloads.
+Then launch **Whispr** from your menu and press **F9** to dictate.
+
+Prefer no install? **[⬇ AppImage](https://github.com/surya-alluri/whispr/releases/download/v0.1.0/Whispr-0.1.0-x86_64.AppImage)**
+— make it executable and double-click. (Needs Python 3 GTK bindings,
+preinstalled on Mint: `python3-gi`, `gir1.2-gtk-3.0`, plus `xdotool`,
+`xclip`, `xbindkeys`.)
+
+### Install from source (developers)
 
 Requirements: Python 3 with GTK 3 bindings (`python3-gi`,
 `gir1.2-gtk-3.0` — preinstalled on Mint), PulseAudio/PipeWire `parec`
 (or ALSA `arecord`), and the `whispr-core` binary built from `src/`.
 
 ```bash
-# 1. Download the speech models (one time, ~a few hundred MB)
-./scripts/download-models.sh
-
-# 2. Install: dependencies (xdotool, xclip), app copy to
-#    ~/whispr, Desktop launcher, optional hotkey
-./scripts/install.sh
+git clone https://github.com/surya-alluri/whispr.git
+cd whispr
+./scripts/download-models.sh   # speech models, one time
+./scripts/install.sh           # app + Desktop launcher + F9 hotkey
 ```
 
-The installer is idempotent — re-running it updates the copy, keeps your
-existing shortcuts untouched, and reuses Whispr's hotkey entry instead of
-adding a second one.
+The installer is idempotent — re-running it updates the copy and keeps
+your existing shortcuts untouched.
 
 ## Use
 
-1. Launch **Whispr** from the Desktop icon (or
-   `python3 ~/whispr/app/whispr.py`). A small pill appears
+1. Launch **Whispr** from your menu / Desktop icon (or run `whispr`). A small pill appears
    at the bottom centre of the screen.
 2. Click into the app and text field where the words should go.
-3. Click **🎙 Start dictation** in the pill, or press **Super+Space**,
+3. Click **🎙 Start dictation** in the pill, or press **F9**,
    and speak. The pill turns red — *Listening… click to stop* — and the
    live transcript appears as you talk.
 4. Click again (or press the hotkey again) to stop. After a brief
